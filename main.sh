@@ -25,7 +25,7 @@ HASH=$(cat key.txt 2>/dev/null || true)
 PATH_TO_APP=""
 if [[ "$HASHED_ID" == "$HASH" ]];
 then
-PATH_TO_APP="../../../mnt/c/Работа/MyBrainObsidian/personal-obsidian-vault/English/MyEnglishApp/"
+PATH_TO_APP=$(cat appPath.txt 2>/dev/null || true)
 else
   echo "Change App Path"
 fi

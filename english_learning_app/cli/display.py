@@ -168,16 +168,19 @@ def show_cursor() -> None:
     sys.stdout.flush()
 
 
-def highlight(text: str, bg: tuple[int, int, int], fg: int = 30) -> str:
+def highlight(
+    text: str, bg: tuple[int, int, int], fg: int = 30, bold: bool = False
+) -> str:
     if not _USE_COLOR:
         return text
     r, g, b = bg
-    return f"\033[48;2;{r};{g};{b}m\033[{fg}m {text} \033[0m"
+    weight = "\033[1m" if bold else ""
+    return f"\033[48;2;{r};{g};{b}m\033[{fg}m{weight} {text} \033[0m"
 
 
-def print_word_prompt(number: int, text: str) -> None:
-    print(f"Word {number}: {highlight(text, (255, 165, 0), 30)}")
+def print_word_prompt(number: int, text: str, bold: bool = False) -> None:
+    print(f"Word {number}: {highlight(text, (0, 128, 255), 97, bold)}")
 
 
-def print_translate_prompt(text: str) -> None:
-    print(f"Translate: {highlight(text, (128, 0, 128), 97)}")
+def print_translate_prompt(text: str, bold: bool = False) -> None:
+    print(f"Translate: {highlight(text, (0, 150, 136), 97, bold)}")
