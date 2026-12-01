@@ -38,12 +38,12 @@ def play_session(
         if format_session == 2:
             front_side, other_side = other_side, front_side
 
-        display.print_word_prompt(words[index].number, front_side)
+        display.print_word_prompt(words[index].number, front_side, True)
         # not_exit = terminal.wait_key_blinking("  Tap any key to reveal…", timeout, 0.5)
         print("  Tap Enter to reveal…\t")
         terminal.wait_key(timeout)
 
-        display.print_translate_prompt(other_side)
+        display.print_translate_prompt(other_side, True)
         # answer = terminal.wait_key_blinking("  [Enter] know   [any] don't   [q] quit", timeout, 0.5)
         answer = input("  [Enter] know   [any] don't   [q] quit\t").strip()
 
